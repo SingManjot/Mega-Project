@@ -1,0 +1,28 @@
+name: CI | Build, Publish and Promote
+
+on:
+  push:
+    branches:
+      - 'feature/**'
+      - 'bugfix/**'
+      - 'hotfix/**'
+    paths:
+      - 'cwvj-3tier-mega-project/frontend/**'
+      - 'cwvj-3tier-mega-project/backend/**'
+      - '.github/workflows/**'
+      - 'kubernetes/**'
+
+  workflow_dispatch:
+
+concurrency:
+  group: cwvj-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  trivy-scan-job:
+    name: Repository Security Scan
+    runs-on: ubuntu-26.04
+
+    steps:
+      - name: Chcekout Repository
+        uses: actions/checkout@v7
